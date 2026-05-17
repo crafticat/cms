@@ -1,0 +1,6 @@
+# Compiled build artifacts produced by gen/build_tests.py and run_validators.py.
+gen/generator
+gen/model
+gen/_validator_bins/
+*.o
+*.dSYM/

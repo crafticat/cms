@@ -1,0 +1,197 @@
+# Test plan for Uchuva.  Each non-comment line is passed as argv to
+# gen/generator.cpp by gen/build_tests.py.
+#
+# Subtask totals (MUST sum to 100 for the italy_yaml loader):
+#      3   subtask 1: N = 1
+#      4   subtask 2: subtract-only suffices whenever zeroable
+#     21   subtask 3: N = 2
+#     35   subtask 4: zeroable instances solvable in <= 1000 turns
+#     37   subtask 5: full constraints
+#    ---
+#    100
+#
+# Each subtask is intentionally hostile to the specific naive solver it is
+# meant to defeat.  See gen/generator.cpp for the per-mode docs.
+
+# =============================================================================
+# Samples (public, 0 points).  The loader requires #ST: lines to sum to 100,
+# and 0-point subtasks are allowed for the sample group.
+# =============================================================================
+#ST: 0
+#COPY: att/sample-01.in
+#COPY: att/sample-02.in
+
+# =============================================================================
+# Subtask 1 (N = 1, 3 pts).
+# Defeats: solvers that skip the divisibility check, solvers that use 32-bit
+# arithmetic and overflow at U near 1e9.
+# =============================================================================
+#ST: 3
+single 1 1 1
+single 2 1 1
+single 7 1 1
+single 999999999 1 1
+single 1000000000 1 1
+single 8 1 8
+single 16 1 8
+single 1024 1 1024
+single 1023 1 1024
+single 100 1 128
+single 128 1 128
+single 1 1 1099511627776
+single 999999936 1 64
+single 999999940 1 64
+n1 4 2
+n1 5 2
+n1 999999988 4
+
+# =============================================================================
+# Subtask 2 (subtract-only suffices, 4 pts).
+# Defeats: brute-force feasibility solvers (T_sub up to 1e5 turns blows
+# any cap), and confirms divisibility-only detectors.
+# =============================================================================
+#ST: 4
+single 1 2 1 1
+single 3 3 1 1 1
+subtract_only 1001 2 5 3 1000000000
+subtract_only 1002 5 20 5 1000000000
+subtract_only 1003 10 50 8 1000000000
+subtract_only 1004 100 500 10 1000000000
+subtract_only 1005 1000 5000 8 1000000000
+subtract_only 1006 100000 100000 4 1000000000
+subtract_only 1007 100000 200000 3 1000000000
+subtract_only 1008 100000 100000 0 1000000000
+subtract_only 1009 2 100000 0 1000000000
+subtract_only 1010 3 99999 0 1000000000
+subtract_only 1011 50 10000 5 1000000000
+subtract_only 1012 7 1000 10 1000000000
+subtract_only 1013 1000 50000 6 1000000000
+subtract_only 1014 100 10 20 1000000000
+subtract_only 1015 5 5 25 1000000000
+subtract_only 1016 100 100 18 1000000000
+impossible 1100 5 1000000000 3 10
+impossible 1101 100 1000000000 5 20
+impossible 1102 1000 1000000000 8 30
+impossible 1103 100000 1000000000 2 15
+impossible 1104 100000 1000000000 10 40
+impossible 1105 50 1000000000 15 40
+
+# =============================================================================
+# Subtask 3 (N = 2, 21 pts).
+# Defeats: subtract-only solvers (path1big + mixed_required force mixed
+# signs); greedy "minimize |display|" (path1big U around 10^9 traps greedy
+# in a cycle).
+# =============================================================================
+#ST: 21
+single 5 2 1 2
+single 6 2 1 2
+single 7 2 1 2
+single 8 2 1 2
+single 100 2 4 8
+single 99 2 4 8
+single 1000000000 2 1 2
+single 999999999 2 1 2
+single 1000000000 2 4 4
+single 1 2 1 4
+single 2 2 1 4
+single 3 2 1 4
+single 999999999 2 1099511627776 1099511627776
+path1big 1 40
+path1big 2 40
+path1big 3 40
+path1big 1000000000 40
+path1big 999999999 40
+path1big 500000000 40
+path1big 1000000 25
+path1big 999983 17
+path1big 999983 17
+path1big 1 1
+path1big 10 5
+path1big 100 5
+path1big 1000 5
+mixed_required 2001 2 50 5 1000000000
+mixed_required 2002 2 100 10 1000000000
+mixed_required 2003 2 500 15 1000000000
+mixed_required 2004 2 1000 20 1000000000
+mixed_required 2005 2 200 25 1000000000
+mixed_required 2006 2 50000 8 1000000000
+mixed_required 2007 2 10 25 1000000000
+impossible 2100 2 1000000000 5 20
+impossible 2101 2 1000000000 10 30
+impossible 2102 2 1000000000 1 40
+impossible 2103 2 1000000000 40 40
+
+# =============================================================================
+# Subtask 4 (T_min <= 1000 when zeroable, 35 pts).
+# Defeats: subtract-only-only solvers (mixed_required tests have
+# subtract-only failing by construction).  Also kills brute-force-T<=cap
+# solvers if cap < 1000.  Spans N = 2..1e5.
+# =============================================================================
+#ST: 35
+mixed_required 3001 2 10 3 1000000000
+mixed_required 3002 2 100 10 1000000000
+mixed_required 3003 2 500 18 1000000000
+mixed_required 3004 2 1000 18 1000000000
+mixed_required 3005 3 10 5 1000000000
+mixed_required 3006 3 200 15 1000000000
+mixed_required 3007 3 1000 20 1000000000
+mixed_required 3008 5 50 10 1000000000
+mixed_required 3009 5 500 15 1000000000
+mixed_required 3010 5 1000 18 1000000000
+mixed_required 3011 10 100 5 1000000000
+mixed_required 3012 10 1000 10 1000000000
+mixed_required 3013 50 100 15 1000000000
+mixed_required 3014 50 1000 18 1000000000
+mixed_required 3015 100 500 10 1000000000
+mixed_required 3016 100 1000 18 1000000000
+mixed_required 3017 500 500 15 1000000000
+mixed_required 3018 500 1000 18 1000000000
+mixed_required 3019 1000 1000 15 1000000000
+mixed_required 3020 5000 1000 15 1000000000
+mixed_required 3021 10000 1000 15 1000000000
+mixed_required 3022 50000 1000 15 1000000000
+mixed_required 3023 100000 1000 5 1000000000
+mixed_required 3024 100000 1000 15 1000000000
+mixed_required 3025 100000 1000 18 1000000000
+subtract_only 3201 50 100 10 1000000000
+subtract_only 3202 200 500 12 1000000000
+subtract_only 3203 1000 1000 8 1000000000
+subtract_only 3204 100 1000 5 1000000000
+uniform 3050 100000 999 0
+impossible 3301 5 1000000000 5 15
+impossible 3302 50 1000000000 8 25
+impossible 3303 500 1000000000 12 35
+impossible 3304 5000 1000000000 3 18
+impossible 3305 50000 1000000000 6 28
+impossible 3306 100000 1000000000 10 40
+
+# =============================================================================
+# Subtask 5 (full, 37 pts).
+# Defeats: any solver that iterates T or feasibility-checks up to a fixed
+# cap.  Key tests are path1big near 1e9 (T_min ~ 2e9), bit-cascade U values,
+# and sparse_one (cycle dominated by a single huge power).
+# =============================================================================
+#ST: 37
+path1big 1000000000 40
+path1big 999999999 40
+path1big 999999998 40
+path1big 999999997 40
+path1big 999999995 40
+path1big 536870913 40
+path1big 750000001 40
+sparse_one 4001 100000 1 40
+sparse_one 4002 100000 1000 40
+sparse_one 4003 100000 1 1
+sparse_one 4004 100 1000000000 5
+sparse_one 4005 10000 1000 10
+bits_all_one 4101 100000 29 40
+bits_all_one 4102 100000 28 35
+bits_all_one 4103 1000 25 20
+mixed_required 4201 100000 5000 13 1000000000
+mixed_required 4202 100000 10000 12 1000000000
+mixed_required 4203 100000 50000 8 1000000000
+mixed_required 4204 100000 100000 7 1000000000
+uniform 4301 100000 1000000000 40
+uniform 4302 100000 1000000000 30
+impossible 4401 100000 1000000000 12 40
+impossible 4402 100000 999999999 20 40

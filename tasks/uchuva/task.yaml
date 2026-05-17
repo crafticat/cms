@@ -1,0 +1,31 @@
+name: uchuva
+title: שלפח
+
+# stdin/stdout (the grader does the I/O).
+infile: ""
+outfile: ""
+
+# From the statement.
+time_limit: 1.0
+memory_limit: 1024
+
+# Number of testcases. MUST equal len(input/) == len(output/) — the loader
+# errors out on mismatch. Bump this whenever new tests are added.
+n_input: 139
+
+# Public (sample) testcase indices. Conventionally the first two.
+public_testcases: "0,1"
+
+# Batch task. The contestant submits e.g. uchuva.cpp; CMS links it with
+# sol/grader.cpp. task_type_parameters is a plain YAML list (no python tuple
+# tags). Form: [compilation, [infile, outfile], output_eval].
+task_type: Batch
+task_type_parameters: ["grader", ["", ""], "diff"]
+
+# Subtask scoring is derived from `#ST:` markers in gen/GEN; do NOT set
+# score_type / score_type_parameters here. The italy_yaml loader will set them
+# to GroupMin automatically. (Points across all #ST: lines must sum to 100.)
+# Per statement: 3 / 4 / 21 / 35 / 37 for subtasks 1..5.
+
+token_mode: disabled
+primary_language: he
